@@ -4,71 +4,25 @@
 export const festivalConfig = {
   id: "december-festival",
   slug: "december-festival",
-  name: "DUKETENNIS FESTIVAL 2026",
-  title: "DUKETENNIS FESTIVAL 2026 – The Homecoming",
-  subtitle: "The Homecoming • The December Experience",
-  tagline: "Two Sessions in One Day: The Tennis Carnival & Party Night.",
-  dates: "24th December 2026",
-  startDate: "2026-12-24",
-  endDate: "2026-12-24",
-  startTime: "7:00 AM",
-  scheduleOverview: "Two Sessions: 7:00 AM – 12:00 PM & 8:00 PM till you drop",
-  
+  name: "DUKE TENNIS FESTIVAL 2026",
+  title: "DUKE TENNIS FESTIVAL 2026 – The Biggest Tennis Carnival Party",
+  subtitle: "The Biggest Tennis Carnival Party",
+  tagline: "Where Tennis Meets The Dance Floor",
+  dates: "19th December 2026",
+  startDate: "2026-12-19",
+  endDate: "2026-12-19",
+  startTime: "5:00 PM",
+  scheduleOverview: "19th December 2026 • 5PM TYD",
+  dressCode: "Dress to party but Promote Tennis",
+  rate: "GHC 250.00",
+
   // Set to true to force active, false to force disabled/expired, or null to auto-expire based on endDate
   forceActive: null,
 
   location: "Rolider Sports Complex, Accra, Ghana",
   venue: "Rolider Sports Complex",
 
-  // Two Official Festival Sessions on 24th December
-  sessions: [
-    {
-      id: "session-1",
-      number: "01",
-      name: "The Tennis Carnival",
-      time: "7:00 AM – 12:00 Noon",
-      dressCode: "Tennis Attire",
-      venue: "Rolider Sports Complex",
-      tag: "Session 1 • Day Session",
-      badge: "7:00 AM – 12:00 PM",
-      colorTheme: "volt",
-      description: "High-octane court action, interactive tennis drills, friendly matches, target serving challenges, and fun rally games under certified PTR coaching.",
-      highlights: [
-        "Friendly matches & open court play",
-        "Target serving & rally challenges",
-        "King of the Court mini-tourney",
-        "Interactive drills for all skill levels"
-      ]
-    },
-    {
-      id: "session-2",
-      number: "02",
-      name: "Party Night",
-      time: "8:00 PM till you drop (TYD)",
-      dressCode: "No Tennis Outfit",
-      venue: "Rolider Sports Complex",
-      tag: "Session 2 • Night Party",
-      badge: "8:00 PM till you drop",
-      colorTheme: "amber",
-      description: "Let loose and celebrate the holidays! Vibrant DJ music, delicious food & refreshments, year-end recognitions, dancing, and networking with the tennis family.",
-      highlights: [
-        "DJ music & party entertainment",
-        "Delicious refreshments & drinks",
-        "End-of-year community awards",
-        "Networking & celebration into the night"
-      ]
-    }
-  ],
-
-  // Early Bird Period
-  earlyBird: {
-    startDate: "2026-11-09",
-    endDate: "2026-11-30",
-    label: "From 9th November to 30th November",
-    price: 250,
-  },
-
-  // Payment & Contact Info (as specified on official festival flyer)
+  // Payment & Contact Info
   momo: {
     number: "0530051334",
     name: "George Nyarkoh / DUKETENNIS",
@@ -81,44 +35,24 @@ export const festivalConfig = {
     whatsappLink: "https://wa.me/233558315717"
   },
 
-  // 2 Festival Ticket Tiers (both include access to both sessions)
+  // Festival Ticket Pass
   packages: [
     {
-      id: "early-bird",
-      name: "Early Bird Ticket",
+      id: "festival-pass",
+      name: "Festival Ticket",
       price: 250,
-      currency: "Ghc",
-      badge: "Save Ghc 250 • Limited Time",
+      currency: "GHC",
+      badge: "All-Access Pass",
       colorTheme: "volt",
       popular: true,
-      period: "From 9th November to 30th November",
+      period: "19th Dec • 5PM TYD",
       includes: [
-        "Full access to BOTH Sessions on 24th December 2026",
-        "Session 1: The Tennis Carnival (7:00 AM – 12:00 Noon • Tennis Attire)",
-        "Session 2: Party Night (8:00 PM till you drop • No Tennis Outfit)",
+        "Full entry to Duke Tennis Festival 2026",
+        "Date & Time: 19th December 2026 • 5:00 PM TYD",
         "Venue: Rolider Sports Complex, Accra, Ghana",
-        "Court games, rally challenges & matches",
-        "Music, refreshments, dancing & party networking",
-        "Early bird discount (Valid 9th – 30th Nov)"
-      ]
-    },
-    {
-      id: "standard",
-      name: "Standard Ticket",
-      price: 500,
-      currency: "Ghc",
-      badge: "Late / Regular Pass",
-      colorTheme: "slate",
-      popular: false,
-      period: "Standard / Late Entry",
-      includes: [
-        "Full access to BOTH Sessions on 24th December 2026",
-        "Session 1: The Tennis Carnival (7:00 AM – 12:00 Noon • Tennis Attire)",
-        "Session 2: Party Night (8:00 PM till you drop • No Tennis Outfit)",
-        "Venue: Rolider Sports Complex, Accra, Ghana",
-        "Court games, rally challenges & matches",
-        "Music, refreshments, dancing & party networking",
-        "Standard festival entry pass"
+        "Tennis Carnival & Party Night access",
+        "Music, Food & Drinks",
+        "Dress Code: Dress to party but Promote Tennis"
       ]
     }
   ]

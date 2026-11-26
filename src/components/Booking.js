@@ -19,8 +19,7 @@ import {
 const STATUS = { IDLE: "idle", LOADING: "loading", SUCCESS: "success", ERROR: "error" };
 
 const FESTIVAL_PACKAGES = [
-  { label: "[DEC FESTIVAL 2026] Early Bird Ticket – Ghc 250", value: "December Festival 2026 - Early Bird Ticket (Ghc 250)" },
-  { label: "[DEC FESTIVAL 2026] Standard Ticket – Ghc 500", value: "December Festival 2026 - Standard Ticket (Ghc 500)" },
+  { label: "[DEC FESTIVAL 2026] Festival Ticket – GHC 250", value: "December Festival 2026 - Festival Ticket (GHC 250)" },
 ];
 
 const ONE_ON_ONE_PACKAGES = [
@@ -479,15 +478,15 @@ const BookingPage = () => {
               <div className="bg-gradient-to-br from-darkslate-950 via-slate-900 to-darkslate-900 border-2 border-volt-400/50 rounded-3xl p-6 text-white shadow-xl relative overflow-hidden">
                 <div className="flex items-center justify-between mb-3">
                   <span className="bg-volt-400 text-darkslate-950 text-[10px] font-heading font-black uppercase px-2.5 py-1 rounded-full">
-                    24th Dec 2026 • 2 Sessions
+                    19th Dec 2026 • 5PM TYD
                   </span>
-                  <span className="text-xs text-emerald-400 font-bold">Early Bird: Ghc 250</span>
+                  <span className="text-xs text-emerald-400 font-bold">Rate: GHC 250.00</span>
                 </div>
                 <h4 className="text-xl font-heading font-extrabold text-white mb-1">
-                  DUKETENNIS Festival 2026: The Homecoming
+                  DUKE TENNIS Festival 2026
                 </h4>
                 <p className="text-xs text-gray-300 font-sans mb-4">
-                  Two sessions in one day: <strong>Session 1: The Tennis Carnival</strong> (7am–12pm, Tennis Attire) &amp; <strong>Session 2: Party Night</strong> (8pm TYD, No Tennis Outfit) at Rolider! Tickets from Ghc 250.
+                  The Biggest Tennis Carnival Party — Where Tennis Meets The Dance Floor! Tennis Carnival • Party Night • Music • Food &amp; Drinks at Rolider Sports Complex. Dress Code: Dress to party but Promote Tennis.
                 </p>
                 <Link
                   to="/december-festival"
