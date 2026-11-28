@@ -1,68 +1,28 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import SEO from "./SEO";
-import emailjs from "emailjs-com";
 import { festivalConfig, isFestivalActive } from "../config/eventsConfig";
 import semiPic from "../images/semi.jpg";
-import teamPic from "../images/team photo.jpeg";
-import coachPic from "../images/duke.jpg";
+import teamPic from "../images/session2.png";
+import peoplePic from "../images/music.jpg";
+import afterSessionPic from "../images/session2.png";
 import festivalHeroImg from "../images/girls.jpg";
 import festivalFlyerImg from "../images/festival-2026-flyer.jpg";
 import {
   FaCalendarAlt,
   FaCheckCircle,
-  FaExclamationCircle,
-  FaUserAlt,
-  FaEnvelope,
-  FaPhoneAlt,
-  FaWhatsapp,
-  FaCopy,
-  FaCheck,
   FaCrown,
   FaMapMarkerAlt,
   FaChevronRight,
-  FaClock,
   FaTicketAlt,
   FaTshirt,
-  FaMusic,
-  FaUtensils,
 } from "react-icons/fa";
-
-const STATUS = { IDLE: "idle", LOADING: "loading", SUCCESS: "success", ERROR: "error" };
 
 const DecemberFestival = () => {
   const navigate = useNavigate();
-  const location = useLocation();
   const active = isFestivalActive();
-
-  const queryParams = new URLSearchParams(location.search);
-  const requestedPkg = queryParams.get("package");
-  const initialPkg = festivalConfig.packages.some((p) => p.id === requestedPkg)
-    ? requestedPkg
-    : "festival-pass";
-
-  // Package pre-selection state
-  const [selectedPackage, setSelectedPackage] = useState(initialPkg);
-  const [copiedMoMo, setCopiedMoMo] = useState(false);
-  const [status, setStatus] = useState(STATUS.IDLE);
-
-  // Form State
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    packageId: initialPkg,
-    notes: "",
-  });
-
-  useEffect(() => {
-    if (requestedPkg && festivalConfig.packages.some((p) => p.id === requestedPkg)) {
-      setSelectedPackage(requestedPkg);
-      setFormData((prev) => ({ ...prev, packageId: requestedPkg }));
-    }
-  }, [requestedPkg]);
 
   // Countdown timer calculation towards Dec 19th, 2026 at 5:00 PM
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -87,79 +47,6 @@ const DecemberFestival = () => {
 
     return () => clearInterval(interval);
   }, []);
-
-  const handlePackageSelect = (pkgId) => {
-    setSelectedPackage(pkgId);
-    setFormData((prev) => ({ ...prev, packageId: pkgId }));
-    const formElement = document.getElementById("festival-booking-form");
-    if (formElement) {
-      formElement.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (name === "packageId") {
-      setSelectedPackage(value);
-    }
-  };
-
-  const copyToClipboard = (text) => {
-    navigator.clipboard.writeText(text);
-    setCopiedMoMo(true);
-    setTimeout(() => setCopiedMoMo(false), 2500);
-  };
-
-  const currentPkgDetails = festivalConfig.packages.find((p) => p.id === (formData.packageId || selectedPackage));
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    if (!formData.packageId) {
-      setStatus(STATUS.ERROR);
-      return;
-    }
-
-    setStatus(STATUS.LOADING);
-
-    const serviceID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
-    const templateID = process.env.REACT_APP_EMAILJS_BOOKING_TEMPLATE_ID;
-    const userID = process.env.REACT_APP_EMAILJS_USER_ID;
-
-    const emailParams = {
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone,
-      program: `[DECEMBER FESTIVAL 2026] ${currentPkgDetails ? currentPkgDetails.name + " (" + currentPkgDetails.currency + " " + currentPkgDetails.price + ")" : formData.packageId}`,
-      date: "19th December 2026 • 5:00 PM TYD",
-      notes: formData.notes || "None specified",
-    };
-
-    if (serviceID && templateID && userID) {
-      emailjs
-        .send(serviceID, templateID, emailParams, userID)
-        .then(() => {
-          setStatus(STATUS.SUCCESS);
-          setFormData({ name: "", email: "", phone: "", packageId: selectedPackage, notes: "" });
-        })
-        .catch((error) => {
-          console.error("EmailJS Error:", error);
-          setStatus(STATUS.ERROR);
-        });
-    } else {
-      setTimeout(() => {
-        setStatus(STATUS.SUCCESS);
-        setFormData({ name: "", email: "", phone: "", packageId: selectedPackage, notes: "" });
-      }, 700);
-    }
-  };
-
-  const generateWhatsAppUrl = () => {
-    const pkgName = currentPkgDetails ? `${currentPkgDetails.name} (GHC ${currentPkgDetails.price})` : "Festival Ticket (GHC 250)";
-    const text = `Hi Coach Duke! I would like to book the *${pkgName}* for the *Duke Tennis Festival 2026 (19th Dec, 5PM TYD at Rolider Sports Complex)*.\n\nName: ${formData.name || "[My Name]"}\nPhone: ${formData.phone || "[My Phone]"}\nNotes: ${formData.notes || "Ready to join!"}`;
-    return `https://wa.me/233558315717?text=${encodeURIComponent(text)}`;
-  };
 
   return (
     <div className="bg-white min-h-screen pt-[73px]">
@@ -236,22 +123,13 @@ const DecemberFestival = () => {
 
           {/* Action CTAs */}
           <div className="flex flex-wrap gap-4 justify-center items-center">
-            <button
-              onClick={() => {
-                const el = document.getElementById("festival-booking-form");
-                if (el) el.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="bg-volt-400 hover:bg-volt-300 text-darkslate-950 font-heading font-extrabold text-xs uppercase tracking-widest py-4 px-8 rounded-full transition-all duration-300 shadow-lg glow-volt-hover hover:scale-105 flex items-center gap-2"
-            >
-              Get Festival Ticket (GHC 250) <FaChevronRight className="w-2.5 h-2.5" />
-            </button>
             <a
-              href={generateWhatsAppUrl()}
+              href={festivalConfig.ticketUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-extrabold text-xs uppercase tracking-widest py-4 px-7 rounded-full transition shadow-lg flex items-center gap-2"
+              className="bg-volt-400 hover:bg-volt-300 text-darkslate-950 font-heading font-extrabold text-xs uppercase tracking-widest py-4 px-8 rounded-full transition-all duration-300 shadow-lg glow-volt-hover hover:scale-105 flex items-center gap-2"
             >
-              <FaWhatsapp className="text-base" /> Quick WhatsApp Booking
+              <FaTicketAlt /> Buy Festival Ticket (GHC 250) <FaChevronRight className="w-2.5 h-2.5" />
             </a>
           </div>
         </div>
@@ -333,16 +211,15 @@ const DecemberFestival = () => {
             </div>
 
             <div className="pt-2">
-              <button
-                onClick={() => {
-                  const el = document.getElementById("festival-booking-form");
-                  if (el) el.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="bg-darkslate-900 hover:bg-darkslate-800 text-white font-heading font-bold text-xs uppercase tracking-widest py-3.5 px-8 rounded-full transition shadow-md flex items-center gap-2"
+              <a
+                href={festivalConfig.ticketUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex bg-darkslate-900 hover:bg-darkslate-800 text-white font-heading font-bold text-xs uppercase tracking-widest py-3.5 px-8 rounded-full transition shadow-md items-center gap-2"
               >
-                <span>Reserve Your Ticket (GHC 250)</span>
+                <span>Pay &amp; Get Ticket (GHC 250)</span>
                 <FaChevronRight className="text-volt-400 text-xs" />
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -376,6 +253,18 @@ const DecemberFestival = () => {
               badge: "5PM TYD",
               desc: "Where tennis meets the dance floor! Dress to party while promoting tennis culture all night long."
             },
+            {
+              title: "Music",
+              img: peoplePic,
+              badge: "Non-Stop Energy",
+              desc: "Live DJ sets spinning Afrobeats, Amapiano, hip-hop, and party classics to keep the dance floor moving till you drop."
+            },
+            {
+              title: "Food & Drinks",
+              img: afterSessionPic,
+              badge: "Refreshments",
+              desc: "Good food, chilled drinks, and festive refreshments ready to fuel your court rallies and dance floor moves."
+            },
           ].map((item, idx) => (
             <div
               key={idx}
@@ -403,48 +292,6 @@ const DecemberFestival = () => {
               </div>
             </div>
           ))}
-
-          {/* Music Card */}
-          <div className="bg-gradient-to-br from-darkslate-950 to-slate-900 text-white rounded-3xl border border-slate-800 shadow-md hover:shadow-xl transition-all duration-300 p-7 flex flex-col justify-between">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-volt-400/15 border border-volt-400/30 flex items-center justify-center text-volt-400 text-xl mb-5">
-                <FaMusic />
-              </div>
-              <span className="text-volt-400 font-heading font-bold text-[10px] uppercase tracking-widest block mb-2">
-                Non-Stop Energy
-              </span>
-              <h3 className="text-2xl font-heading font-extrabold text-white mb-3">
-                Music
-              </h3>
-              <p className="text-sm text-gray-300 font-sans leading-relaxed">
-                Live DJ sets spinning Afrobeats, Amapiano, hip-hop, and party classics to keep the dance floor moving till you drop.
-              </p>
-            </div>
-            <div className="pt-5 mt-5 border-t border-white/10 text-xs text-volt-300 font-heading font-bold flex items-center gap-2">
-              <FaClock /> 5:00 PM till late
-            </div>
-          </div>
-
-          {/* Food & Drinks Card */}
-          <div className="bg-gradient-to-br from-emerald-900 to-darkslate-950 text-white rounded-3xl border border-emerald-800/50 shadow-md hover:shadow-xl transition-all duration-300 p-7 flex flex-col justify-between">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 text-xl mb-5">
-                <FaUtensils />
-              </div>
-              <span className="text-emerald-300 font-heading font-bold text-[10px] uppercase tracking-widest block mb-2">
-                Refreshments
-              </span>
-              <h3 className="text-2xl font-heading font-extrabold text-white mb-3">
-                Food &amp; Drinks
-              </h3>
-              <p className="text-sm text-gray-200 font-sans leading-relaxed">
-                Good food, chilled drinks, and festive refreshments ready to fuel your court rallies and dance floor moves.
-              </p>
-            </div>
-            <div className="pt-5 mt-5 border-t border-white/10 text-xs text-emerald-300 font-heading font-bold flex items-center gap-2">
-              <FaMapMarkerAlt /> Rolider Sports Complex
-            </div>
-          </div>
         </div>
       </section>
 
@@ -510,298 +357,16 @@ const DecemberFestival = () => {
                   </div>
                 </div>
 
-                <button
-                  onClick={() => handlePackageSelect(pkg.id)}
+                <a
+                  href={festivalConfig.ticketUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full py-4 rounded-full font-heading font-extrabold text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 bg-volt-400 hover:bg-volt-300 text-darkslate-950 shadow-md glow-volt-hover"
                 >
-                  Reserve Ticket Now <FaChevronRight className="w-2.5 h-2.5" />
-                </button>
+                  Pay Online &amp; Get Ticket <FaChevronRight className="w-2.5 h-2.5" />
+                </a>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Booking Form & MoMo Payment Instructions ── */}
-      <section id="festival-booking-form" className="py-24 px-6 md:px-12 bg-white relative">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <span className="text-emerald-600 font-heading font-bold text-xs uppercase tracking-widest mb-3 inline-block">
-              Registration &amp; Payment
-            </span>
-            <h2 className="text-4xl font-heading font-extrabold text-darkslate-900 mb-3">
-              RESERVE YOUR FESTIVAL SPOT
-            </h2>
-            <p className="text-gray-600 font-sans text-base max-w-2xl mx-auto">
-              Fill in your details below and confirm via MTN Mobile Money. For instant confirmation, connect directly via WhatsApp.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-
-            {/* Left: Registration Form (7 cols) */}
-            <div className="lg:col-span-7 bg-white border border-slate-100 shadow-xl rounded-3xl p-8 md:p-10 relative overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-volt-400 to-emerald-500" />
-
-              {status === STATUS.SUCCESS ? (
-                <div className="py-14 text-center flex flex-col items-center">
-                  <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center text-4xl text-emerald-500 mb-5">
-                    <FaCheckCircle />
-                  </div>
-                  <h3 className="text-2xl font-heading font-extrabold text-darkslate-900 mb-2">
-                    Booking Request Received!
-                  </h3>
-                  <p className="text-gray-600 text-sm max-w-md mx-auto mb-6">
-                    Thank you! We've recorded your registration for the Duke Tennis Festival 2026. Please complete your payment via MTN MoMo to secure your ticket.
-                  </p>
-
-                  <div className="bg-volt-50 border border-volt-200 rounded-2xl p-5 w-full max-w-md text-left mb-6 text-sm">
-                    <p className="font-bold text-darkslate-900 mb-2">Next Steps:</p>
-                    <ul className="list-disc list-inside space-y-1 text-gray-700">
-                      <li>Send <strong>GHC 250.00</strong> via MTN MoMo to <strong>0530051334</strong></li>
-                      <li>Reference: <strong>[Your Name] - Festival 2026</strong></li>
-                      <li>Send payment screenshot via WhatsApp to <strong>0558315717</strong></li>
-                    </ul>
-                  </div>
-
-                  <a
-                    href={generateWhatsAppUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs uppercase tracking-widest px-8 py-3.5 rounded-full transition-all flex items-center gap-2 mb-4 shadow"
-                  >
-                    <FaWhatsapp className="text-base" /> Send Screenshot on WhatsApp
-                  </a>
-
-                  <button
-                    onClick={() => setStatus(STATUS.IDLE)}
-                    className="text-gray-500 hover:text-darkslate-900 text-xs underline font-sans"
-                  >
-                    Make another booking
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {status === STATUS.ERROR && (
-                    <div className="flex items-center gap-3 bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 text-xs font-sans">
-                      <FaExclamationCircle className="text-red-500 text-base flex-shrink-0" />
-                      <span>
-                        {!formData.packageId
-                          ? "Please select a ticket before submitting."
-                          : "An error occurred while submitting. You can proceed directly using the WhatsApp booking button below!"}
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Full Name */}
-                  <div>
-                    <label className="block text-sm font-heading font-bold text-gray-700 mb-2 flex items-center gap-2">
-                      <FaUserAlt className="text-gray-400 w-3.5 h-3.5" /> Full Name
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      placeholder="e.g. Kwame Mensah"
-                      required
-                      className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl p-3.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-volt-400 focus:border-volt-400 transition-all shadow-inner"
-                    />
-                  </div>
-
-                  {/* Email & Phone */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-sm font-heading font-bold text-gray-700 mb-2 flex items-center gap-2">
-                        <FaEnvelope className="text-gray-400 w-3.5 h-3.5" /> Email Address
-                      </label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        placeholder="kwame@example.com"
-                        required
-                        className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl p-3.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-volt-400 focus:border-volt-400 transition-all shadow-inner"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-heading font-bold text-gray-700 mb-2 flex items-center gap-2">
-                        <FaPhoneAlt className="text-gray-400 w-3.5 h-3.5" /> Phone / WhatsApp
-                      </label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleInputChange}
-                        placeholder="05X XXX XXXX"
-                        required
-                        className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl p-3.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-volt-400 focus:border-volt-400 transition-all shadow-inner"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Selected Package */}
-                  <div>
-                    <label className="block text-sm font-heading font-bold text-gray-700 mb-2 flex items-center justify-between">
-                      <span className="flex items-center gap-2">
-                        <FaCrown className="text-gray-400 w-3.5 h-3.5" /> Ticket
-                      </span>
-                      {currentPkgDetails && (
-                        <span className="text-emerald-700 font-extrabold text-sm">
-                          GHC {currentPkgDetails.price.toFixed(2)}
-                        </span>
-                      )}
-                    </label>
-                    <select
-                      name="packageId"
-                      value={formData.packageId || ""}
-                      onChange={handleInputChange}
-                      required
-                      className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl p-3.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-volt-400 focus:border-volt-400 transition-all shadow-inner cursor-pointer"
-                    >
-                      {festivalConfig.packages.map((pkg) => (
-                        <option key={pkg.id} value={pkg.id}>
-                          {pkg.name} — GHC {pkg.price.toFixed(2)} ({pkg.badge})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  {/* Additional Notes */}
-                  <div>
-                    <label className="block text-sm font-heading font-bold text-gray-700 mb-2">
-                      Additional Notes (Optional)
-                    </label>
-                    <textarea
-                      name="notes"
-                      rows={3}
-                      value={formData.notes}
-                      onChange={handleInputChange}
-                      placeholder="e.g. Bringing friends, racket info, dietary notes..."
-                      className="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl p-3.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-volt-400 focus:border-volt-400 transition-all shadow-inner resize-none"
-                    />
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="space-y-3 pt-2">
-                    <button
-                      type="submit"
-                      disabled={status === STATUS.LOADING}
-                      className="w-full bg-darkslate-900 hover:bg-darkslate-800 disabled:opacity-50 text-white font-heading font-extrabold text-xs uppercase tracking-widest py-4 rounded-xl transition duration-300 shadow-md flex items-center justify-center gap-2"
-                    >
-                      {status === STATUS.LOADING ? "Registering..." : `Confirm & Register (${currentPkgDetails ? "GHC " + currentPkgDetails.price.toFixed(2) : ""})`}
-                    </button>
-
-                    <a
-                      href={generateWhatsAppUrl()}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs uppercase tracking-widest py-3.5 rounded-xl transition duration-300 flex items-center justify-center gap-2 shadow"
-                    >
-                      <FaWhatsapp className="text-base" /> Book Instantly via WhatsApp
-                    </a>
-                  </div>
-                </form>
-              )}
-            </div>
-
-            {/* Right: Payment Details Card (5 cols) */}
-            <div className="lg:col-span-5 space-y-6">
-
-              {/* MoMo Box */}
-              <div className="bg-white border border-slate-100 rounded-3xl overflow-hidden shadow-xl">
-                <div className="bg-gradient-to-r from-amber-500 to-amber-600 p-6 text-white">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="bg-white/20 backdrop-blur-md text-white font-heading font-extrabold text-[10px] uppercase tracking-widest px-3 py-1 rounded-full">
-                      Official Payment Method
-                    </span>
-                    <span className="text-xs text-white/90 font-sans font-semibold">MTN Mobile Money</span>
-                  </div>
-                  <h3 className="text-2xl font-heading font-extrabold text-white">
-                    MTN MoMo Transfer
-                  </h3>
-                </div>
-
-                <div className="p-8">
-                  <p className="text-xs text-gray-500 mb-6 leading-relaxed font-sans">
-                    Use the details below to complete payment for your festival ticket. Tickets are confirmed upon payment receipt.
-                  </p>
-
-                  {/* MoMo Number Box */}
-                  <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-between mb-4">
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-gray-500 block tracking-wider">
-                        MTN MoMo Number
-                      </span>
-                      <span className="text-2xl font-heading font-extrabold text-darkslate-900 tracking-wider">
-                        {festivalConfig.momo.number}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => copyToClipboard(festivalConfig.momo.number)}
-                      className="p-3 bg-white hover:bg-slate-100 text-darkslate-900 border border-slate-200 rounded-xl transition flex items-center gap-1.5 text-xs font-heading font-bold shadow-sm cursor-pointer"
-                      title="Copy MoMo number"
-                    >
-                      {copiedMoMo ? (
-                        <>
-                          <FaCheck className="text-emerald-600" /> Copied!
-                        </>
-                      ) : (
-                        <>
-                          <FaCopy /> Copy
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  <div className="bg-slate-50 border border-slate-100 rounded-xl p-4 text-xs text-gray-600 font-sans space-y-2 mb-6">
-                    <p>
-                      <strong className="text-darkslate-900">Account Name:</strong> {festivalConfig.momo.name}
-                    </p>
-                    <p>
-                      <strong className="text-darkslate-900">Reference:</strong> [Your Name] - Festival 2026
-                    </p>
-                  </div>
-
-                  {/* Verification Contact */}
-                  <div className="border-t border-slate-100 pt-5">
-                    <p className="text-xs text-gray-500 mb-2 font-sans">
-                      For inquiries &amp; payment confirmation:
-                    </p>
-                    <a
-                      href={`tel:${festivalConfig.contact.phone}`}
-                      className="inline-flex items-center gap-2 text-darkslate-900 font-heading font-bold text-lg hover:text-emerald-700 transition"
-                    >
-                      <FaPhoneAlt className="text-emerald-600 text-sm" /> {festivalConfig.contact.formattedPhone}
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Coach & Location Badge */}
-              <div className="bg-white border border-slate-100 rounded-3xl p-6 flex items-center gap-4 shadow-sm">
-                <img
-                  src={coachPic}
-                  alt="Coach George Duke Nyarkoh"
-                  className="w-16 h-16 rounded-2xl object-cover border border-slate-200 shadow-sm"
-                />
-                <div>
-                  <h4 className="font-heading font-bold text-darkslate-900 text-base">
-                    Coach George Duke Nyarkoh
-                  </h4>
-                  <p className="text-xs text-emerald-600 font-sans font-semibold">
-                    Head Coach &amp; Festival Organizer
-                  </p>
-                  <div className="flex items-center gap-2 text-xs text-gray-500 mt-1">
-                    <FaMapMarkerAlt className="text-slate-400" /> Rolider Sports Complex, Ghana
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
           </div>
         </div>
       </section>

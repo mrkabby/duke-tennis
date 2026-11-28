@@ -7,7 +7,8 @@ import coachImage from '../images/duke.jpeg';
 import serviceImage1 from '../images/semi.jpg';
 import serviceImage2 from '../images/pink.jpg';
 import serviceImage3 from '../images/people.jpg';
-import { FaChevronRight, FaArrowRight, FaWhatsapp } from 'react-icons/fa';
+import { FaChevronRight, FaArrowRight, FaTicketAlt } from 'react-icons/fa';
+import { festivalConfig } from '../config/eventsConfig';
 
 function HomePage() {
   const navigate = useNavigate();
@@ -82,20 +83,20 @@ function HomePage() {
 
           {/* CTAs */}
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
-            <button
-              onClick={() => navigate('/december-festival')}
-              className="bg-volt-400 hover:bg-volt-300 text-darkslate-950 px-8 py-4 rounded-full font-heading font-bold text-sm uppercase tracking-widest transition-all duration-300 hover:scale-105 shadow-lg glow-volt-hover flex items-center gap-2"
-            >
-              Get Festival Tickets <FaArrowRight />
-            </button>
             <a
-              href="https://wa.me/233558315717?text=Hi%20Coach%20Duke!%20I%20would%20like%20to%20get%20tickets%20for%20the%20Duke%20Tennis%20Festival%202026%20(19th%20Dec,%205PM%20TYD%20at%20Rolider)."
+              href={festivalConfig.ticketUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-transparent hover:bg-white/10 text-white border border-white/40 hover:border-white px-8 py-4 rounded-full font-heading font-bold text-sm uppercase tracking-widest transition-all duration-300 flex items-center gap-2"
+              className="bg-volt-400 hover:bg-volt-300 text-darkslate-950 px-8 py-4 rounded-full font-heading font-bold text-sm uppercase tracking-widest transition-all duration-300 hover:scale-105 shadow-lg glow-volt-hover flex items-center justify-center gap-2"
             >
-              <FaWhatsapp className="text-emerald-400" /> Enquire on WhatsApp
+              <FaTicketAlt /> Buy Festival Ticket <FaArrowRight />
             </a>
+            <button
+              onClick={() => navigate('/december-festival')}
+              className="bg-transparent hover:bg-white/10 text-white border border-white/40 hover:border-white px-8 py-4 rounded-full font-heading font-bold text-sm uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2"
+            >
+              View Festival Details <FaChevronRight className="w-3 h-3" />
+            </button>
           </div>
         </div>
 

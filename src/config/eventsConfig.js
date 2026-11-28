@@ -15,6 +15,7 @@ export const festivalConfig = {
   scheduleOverview: "19th December 2026 • 5PM TYD",
   dressCode: "Dress to party but Promote Tennis",
   rate: "GHC 250.00",
+  ticketUrl: process.env.REACT_APP_FESTIVAL_TICKET_URL || "https://duke-tennis-tickets.ziemwellu.workers.dev/e/festival-2026?src=web",
 
   // Set to true to force active, false to force disabled/expired, or null to auto-expire based on endDate
   forceActive: null,
