@@ -32,7 +32,7 @@ const ONE_ON_ONE_PACKAGES = [
 
 const GROUP_OTHER_PACKAGES = [
   { label: "Group Monthly Subscription – Ghc 1,500", value: "Group Monthly Subscription (Ghc 1500)" },
-  { label: "Walk-In Group – Ghc 250/session", value: "Walk-In Group (Ghc 250)" },
+  { label: "Walk-In Group – Ghc 200/session", value: "Walk-In Group (Ghc 200)" },
   { label: "Kids Lessons – Ghc 1,000/month", value: "Kids Lessons (Ghc 1000)" },
   { label: "Racket Rental – Ghc 50/session", value: "Racket Rental (Ghc 50)" },
   { label: "Event/Organization Booking – From Ghc 7,000", value: "Event/Organization Booking (From Ghc 7000)" },
@@ -601,7 +601,7 @@ const BookingPage = () => {
                   </h4>
                   <ul className="space-y-3.5 text-sm text-gray-600 font-sans">
                     {[
-                      ["Walk-In Group", "GHC 250/s"],
+                      ["Walk-In Group", "GHC 200/s"],
                       ["Racket Rental", "GHC 50/s"],
                       ["Event Bookings", "From GHC 7,000"],
                     ].map(([label, price]) => (

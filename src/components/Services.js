@@ -387,7 +387,7 @@ function Services() {
                 <div className="space-y-4 text-sm">
                   <div className="flex justify-between items-center pb-3 border-b border-slate-100">
                     <span className="text-gray-600">Walk-In Group Session</span>
-                    <span className="font-heading font-bold text-darkslate-900">GHS 250</span>
+                    <span className="font-heading font-bold text-darkslate-900">GHS 200</span>
                   </div>
                   <div className="flex justify-between items-center pb-3 border-b border-slate-100">
                     <span className="text-gray-600">Racket Rental / Session</span>

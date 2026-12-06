@@ -307,7 +307,7 @@ function HomePage() {
                       </div>
                       <div className="flex justify-between text-sm">
                         <span className="text-gray-600">Walk-In Group</span>
-                        <span className="font-bold text-darkslate-900">GHS 250</span>
+                        <span className="font-bold text-darkslate-900">GHS 200</span>
                       </div>
                     </div>
                   </div>
