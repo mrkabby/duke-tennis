@@ -339,16 +339,16 @@ function Services() {
                     </p>
                     <div className="space-y-1.5 text-xs text-gray-300">
                       <div className="flex justify-between">
-                        <span>• Once weekly</span>
-                        <span className="font-bold text-white">Ghc1900</span>
+                        <span>• Once a week</span>
+                        <span className="font-bold text-white">GHS 700</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>• Twice weekly</span>
-                        <span className="font-bold text-white">Ghc3500</span>
+                        <span>• Twice a week</span>
+                        <span className="font-bold text-white">GHS 1,200</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>• Thrice weekly</span>
-                        <span className="font-bold text-white">Ghc5000</span>
+                        <span>• Three times a week</span>
+                        <span className="font-bold text-white">GHS 1,500</span>
                       </div>
                     </div>
                   </div>

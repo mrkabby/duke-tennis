@@ -293,7 +293,7 @@ function HomePage() {
                       </div>
                       <div className="flex justify-between text-gray-600 pt-1 border-t border-slate-200">
                         <span>Monthly (1x / 2x / 3x weekly)</span>
-                        <span className="font-bold text-darkslate-900">Ghc1900 / 3500 / 5000</span>
+                        <span className="font-bold text-darkslate-900">GHS 700 / 1,200 / 1,500</span>
                       </div>
                     </div>
                   </div>

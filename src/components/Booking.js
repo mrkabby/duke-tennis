@@ -25,9 +25,9 @@ const FESTIVAL_PACKAGES = [
 const ONE_ON_ONE_PACKAGES = [
   { label: "One-on-One Walk-in (60 mins) – Ghc 500", value: "One-on-One Walk-in 60 mins (Ghc 500)" },
   { label: "One-on-One Walk-in (90 mins) – Ghc 750", value: "One-on-One Walk-in 90 mins (Ghc 750)" },
-  { label: "One-on-One Monthly (Once weekly) – Ghc 1,900", value: "One-on-One Monthly Once weekly (Ghc 1900)" },
-  { label: "One-on-One Monthly (Twice weekly) – Ghc 3,500", value: "One-on-One Monthly Twice weekly (Ghc 3500)" },
-  { label: "One-on-One Monthly (Thrice weekly) – Ghc 5,000", value: "One-on-One Monthly Thrice weekly (Ghc 5000)" },
+  { label: "One-on-One Monthly (Once a week) – GHS 700", value: "One-on-One Monthly Once a week (GHS 700)" },
+  { label: "One-on-One Monthly (Twice a week) – GHS 1,200", value: "One-on-One Monthly Twice a week (GHS 1200)" },
+  { label: "One-on-One Monthly (Three times a week) – GHS 1,500", value: "One-on-One Monthly Three times a week (GHS 1500)" },
 ];
 
 const GROUP_OTHER_PACKAGES = [
@@ -559,16 +559,16 @@ const BookingPage = () => {
                     </div>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between items-center text-gray-300">
-                        <span>• Once weekly</span>
-                        <span className="font-heading font-bold text-volt-400">Ghc1900</span>
+                        <span>• Once a week</span>
+                        <span className="font-heading font-bold text-volt-400">GHS 700</span>
                       </div>
                       <div className="flex justify-between items-center text-gray-300">
-                        <span>• Twice weekly</span>
-                        <span className="font-heading font-bold text-volt-400">Ghc3500</span>
+                        <span>• Twice a week</span>
+                        <span className="font-heading font-bold text-volt-400">GHS 1,200</span>
                       </div>
                       <div className="flex justify-between items-center text-gray-300">
-                        <span>• Thrice weekly</span>
-                        <span className="font-heading font-bold text-volt-400">Ghc5000</span>
+                        <span>• Three times a week</span>
+                        <span className="font-heading font-bold text-volt-400">GHS 1,500</span>
                       </div>
                     </div>
                   </div>
