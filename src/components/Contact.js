@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import emailjs from 'emailjs-com';
 import {
   FaMapMarkerAlt,
-  FaPhoneAlt,
+  FaWhatsapp,
   FaEnvelope,
   FaClock,
   FaCheckCircle,
@@ -19,8 +19,8 @@ const INFO_CARDS = [
     lines: ['Rolider Sports Complex', '9 Pacific Street, Shiashie', 'Accra, Ghana'],
   },
   {
-    icon: <FaPhoneAlt className="text-volt-400 text-2xl" />,
-    title: 'Phone',
+    icon: <FaWhatsapp className="text-volt-400 text-2xl" />,
+    title: 'WhatsApp',
     lines: ['(+233) 55 831 5717'],
   },
   {
@@ -340,13 +340,15 @@ function Contact() {
                 </h3>
                 <div className="space-y-3">
                   <a
-                    href="tel:+233558315717"
+                    href="https://wa.me/233558315717"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     id="contact-phone-link"
                     className="flex items-center gap-3 bg-white/5 hover:bg-volt-400/10 border border-white/10 hover:border-volt-400/40 rounded-xl px-4 py-3 transition-all duration-300 group"
                   >
-                    <FaPhoneAlt className="text-volt-400 flex-shrink-0" />
+                    <FaWhatsapp className="text-volt-400 flex-shrink-0" />
                     <span className="text-gray-300 group-hover:text-white text-sm font-sans transition-colors">
-                      (+233) 55 831 5717
+                      WhatsApp: (+233) 55 831 5717
                     </span>
                   </a>
                   <a

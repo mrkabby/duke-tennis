@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FaFacebookF, FaInstagram, FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaFacebookF, FaInstagram, FaEnvelope, FaMapMarkerAlt, FaWhatsapp } from 'react-icons/fa';
 import { FaTiktok, FaYoutube } from 'react-icons/fa6';
 
 function Footer() {
@@ -95,10 +95,10 @@ function Footer() {
           </h4>
           <ul className="space-y-3.5 text-sm">
             <li className="flex items-start space-x-3">
-              <FaPhoneAlt className="text-volt-400 mt-1" />
+              <FaWhatsapp className="text-volt-400 mt-1" />
               <div>
-                <p className="text-white font-semibold">Phone Support</p>
-                <a href="tel:+233558315717" className="hover:text-volt-400 transition-colors duration-300">
+                <p className="text-white font-semibold">WhatsApp Only</p>
+                <a href="https://wa.me/233558315717" target="_blank" rel="noopener noreferrer" className="hover:text-volt-400 transition-colors duration-300">
                   (+233) 55 831 5717
                 </a>
               </div>

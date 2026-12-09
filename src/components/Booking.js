@@ -1,10 +1,8 @@
 import React, { useState, useRef } from "react";
 import cardioImage from "../images/people.jpg";
 import emailjs from "emailjs-com";
-import { Link } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import { isFestivalActive } from "../config/eventsConfig";
 import {
   FaCalendarAlt,
   FaCheckCircle,
@@ -12,15 +10,10 @@ import {
   FaUserAlt,
   FaEnvelope,
   FaPhoneAlt,
-  FaArrowRight,
   FaWhatsapp,
 } from "react-icons/fa";
 
 const STATUS = { IDLE: "idle", LOADING: "loading", SUCCESS: "success", ERROR: "error" };
-
-const FESTIVAL_PACKAGES = [
-  { label: "[DEC FESTIVAL 2026] Festival Ticket – GHC 250", value: "December Festival 2026 - Festival Ticket (GHC 250)" },
-];
 
 const ONE_ON_ONE_PACKAGES = [
   { label: "One-on-One Walk-in (60 mins) – Ghc 500", value: "One-on-One Walk-in 60 mins (Ghc 500)" },
@@ -75,8 +68,6 @@ const InputField = ({ label, icon: Icon, children }) => (
 );
 
 const BookingPage = () => {
-  const festivalActive = isFestivalActive();
-
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -350,15 +341,6 @@ const BookingPage = () => {
                       required
                     >
                       <option value="">Choose a package…</option>
-                      {festivalActive && (
-                        <optgroup label="December Festival">
-                          {FESTIVAL_PACKAGES.map((p) => (
-                            <option key={p.value} value={p.value}>
-                              {p.label}
-                            </option>
-                          ))}
-                        </optgroup>
-                      )}
                       <optgroup label="One-on-One Packages (Flexible Schedule)">
                         {ONE_ON_ONE_PACKAGES.map((p) => (
                           <option key={p.value} value={p.value}>
@@ -473,30 +455,6 @@ const BookingPage = () => {
 
           {/* ── Right Panel: Packages & Terms ── */}
           <div className="w-full lg:w-1/2 space-y-8">
-            {/* Festival Card (if active) */}
-            {festivalActive && (
-              <div className="bg-gradient-to-br from-darkslate-950 via-slate-900 to-darkslate-900 border-2 border-volt-400/50 rounded-3xl p-6 text-white shadow-xl relative overflow-hidden">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="bg-volt-400 text-darkslate-950 text-[10px] font-heading font-black uppercase px-2.5 py-1 rounded-full">
-                    19th Dec 2026 • 5PM TYD
-                  </span>
-                  <span className="text-xs text-emerald-400 font-bold">Rate: GHC 250.00</span>
-                </div>
-                <h4 className="text-xl font-heading font-extrabold text-white mb-1">
-                  DUKE TENNIS Festival 2026
-                </h4>
-                <p className="text-xs text-gray-300 font-sans mb-4">
-                  The Biggest Tennis Carnival Party — Where Tennis Meets The Dance Floor! Tennis Carnival • Party Night • Music • Food &amp; Drinks at Rolider Sports Complex. Dress Code: Dress to party but Promote Tennis.
-                </p>
-                <Link
-                  to="/december-festival"
-                  className="inline-flex items-center gap-2 bg-volt-400 hover:bg-volt-300 text-darkslate-950 font-heading font-bold text-xs uppercase tracking-wider py-2.5 px-4 rounded-xl transition shadow"
-                >
-                  View Festival & Book <FaArrowRight />
-                </Link>
-              </div>
-            )}
-
             {/* Pricing */}
             <div>
               <span className="text-emerald-600 font-heading font-bold text-xs uppercase tracking-widest mb-3 inline-block">
