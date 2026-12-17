@@ -4,8 +4,6 @@ export const seoConfig = {
   siteName: 'Duke Tennis',
   siteUrl: 'https://duketennis.org',
   defaultTitle: 'Duke Tennis - Professional Tennis Coaching in Ghana',
-  defaultDescription: 'Professional tennis coaching with George Duke Nyarkoh in Ghana. Expert PTR certified coach offering private lessons, group coaching, and tennis programs across 6 regions.',
-  defaultKeywords: 'tennis coaching Ghana, tennis lessons Accra, Duke Tennis, George Duke Nyarkoh, PTR certified coach, tennis training, private tennis lessons, group tennis coaching, tennis club Ghana',
   defaultImage: '/logo512.png',
   
   // Social media
