@@ -7,8 +7,7 @@ import coachImage from '../images/duke.jpeg';
 import serviceImage1 from '../images/semi.jpg';
 import serviceImage2 from '../images/pink.jpg';
 import serviceImage3 from '../images/people.jpg';
-import { FaChevronRight, FaArrowRight, FaTicketAlt } from 'react-icons/fa';
-import { festivalConfig } from '../config/eventsConfig';
+import { FaChevronRight, FaArrowRight } from 'react-icons/fa';
 
 function HomePage() {
   const navigate = useNavigate();
@@ -23,7 +22,7 @@ function HomePage() {
     <div className="bg-white min-h-screen pt-[73px]">
       <Navbar />
 
-      {/* Hero Section – December Festival */}
+      {/* Community Hero Section */}
       <div className="relative h-[calc(100vh-73px)] w-full overflow-hidden">
         {/* Full-bleed background image */}
         <div 
@@ -39,38 +38,37 @@ function HomePage() {
         {/* Hero Content */}
         <div className="absolute inset-0 max-w-7xl mx-auto px-6 md:px-12 flex flex-col justify-center items-start text-left z-10">
 
-          {/* Live event badge */}
           <div className="inline-flex items-center gap-2.5 bg-volt-400/15 border border-volt-400/40 px-4 py-2 rounded-full mb-6">
-            <span className="w-2 h-2 rounded-full bg-volt-400 animate-ping" />
+            <span className="w-2 h-2 rounded-full bg-volt-400" />
             <span className="text-volt-300 font-heading font-extrabold text-xs uppercase tracking-widest">
-              19th December 2026 · 5PM TYD
+              Tennis for Every Generation
             </span>
           </div>
 
           {/* Headline */}
           <h1 className="text-5xl md:text-7xl font-heading font-extrabold text-white leading-none max-w-3xl">
-            DUKE TENNIS{' '}
+            GROW. COMPETE.{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-volt-300 via-volt-400 to-emerald-400">
-              FESTIVAL 2026
+              BELONG.
             </span>
           </h1>
           <p className="mt-3 text-xl md:text-2xl font-heading font-semibold text-emerald-300 italic">
-            — The Biggest Tennis Carnival Party —
+            One community. A lifetime of tennis.
           </p>
 
           {/* Description */}
           <p className="mt-5 text-base md:text-lg text-gray-300 max-w-xl leading-relaxed font-sans">
-            Where Tennis Meets The Dance Floor! Join us on <strong>19th December</strong> from <strong>5:00 PM till you drop</strong> at <strong>Rolider Sports Complex</strong>. Rate: <strong>GHC 250.00</strong> • Dress Code: <em>Dress to party but Promote Tennis</em>.
+            DUKETENNIS brings players, families, and teams together through <strong>professional coaching</strong>, <strong>structured training</strong>, and a welcoming community in Ghana.
           </p>
 
           {/* Program pills */}
           <div className="mt-6 flex flex-wrap gap-2.5">
             {[
-              { label: '🎾 Tennis Carnival', color: 'border-volt-400/40 text-volt-300 bg-volt-400/10' },
-              { label: '🥂 Party Night', color: 'border-amber-400/40 text-amber-300 bg-amber-400/10' },
-              { label: '🎵 Music • Food & Drinks', color: 'border-emerald-400/40 text-emerald-300 bg-emerald-400/10' },
-              { label: '🎟️ Rate: GHC 250.00', color: 'border-volt-400/40 text-volt-300 bg-volt-400/10' },
-              { label: '📍 Rolider Sports Complex', color: 'border-emerald-400/40 text-emerald-300 bg-emerald-400/10' },
+              { label: 'Junior Development', color: 'border-volt-400/40 text-volt-300 bg-volt-400/10' },
+              { label: 'Adult Training', color: 'border-emerald-400/40 text-emerald-300 bg-emerald-400/10' },
+              { label: 'Group Sessions', color: 'border-volt-400/40 text-volt-300 bg-volt-400/10' },
+              { label: 'PTR Certified Coaching', color: 'border-emerald-400/40 text-emerald-300 bg-emerald-400/10' },
+              { label: 'Accra & Beyond', color: 'border-volt-400/40 text-volt-300 bg-volt-400/10' },
             ].map((pill) => (
               <span
                 key={pill.label}
@@ -83,19 +81,17 @@ function HomePage() {
 
           {/* CTAs */}
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
-            <a
-              href={festivalConfig.ticketUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={() => navigate('/booking')}
               className="bg-volt-400 hover:bg-volt-300 text-darkslate-950 px-8 py-4 rounded-full font-heading font-bold text-sm uppercase tracking-widest transition-all duration-300 hover:scale-105 shadow-lg glow-volt-hover flex items-center justify-center gap-2"
             >
-              <FaTicketAlt /> Buy Festival Ticket <FaArrowRight />
-            </a>
+              Join the Community <FaArrowRight />
+            </button>
             <button
-              onClick={() => navigate('/december-festival')}
+              onClick={() => navigate('/about')}
               className="bg-transparent hover:bg-white/10 text-white border border-white/40 hover:border-white px-8 py-4 rounded-full font-heading font-bold text-sm uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2"
             >
-              View Festival Details <FaChevronRight className="w-3 h-3" />
+              Discover DUKETENNIS <FaChevronRight className="w-3 h-3" />
             </button>
           </div>
         </div>
@@ -127,13 +123,13 @@ function HomePage() {
           {/* Coach Bio Text Section */}
           <div className="w-full lg:w-7/12">
             <span className="text-emerald-600 font-heading font-bold text-xs uppercase tracking-widest mb-3 inline-block">
-              Meet Your Head Coach
+              Community Leadership
             </span>
             <h2 className="text-4xl md:text-5xl font-heading font-extrabold text-darkslate-900 leading-tight">
               George Duke Nyarkoh
             </h2>
             <p className="mt-6 text-gray-600 leading-relaxed font-sans text-base">
-              Duke is a premium professional tennis coach in Ghana with over 10 years of coaching and 20 years of competitive playing experience. He brings massive passion, deep tactical strategy, and professional PTR certification to every court. Under his guidance, you will build technical foundations and develop dynamic footwork and execution.
+              George Duke Nyarkoh serves as <strong>Head Coach</strong> of DUKETENNIS. With over 10 years of coaching and 20 years of competitive playing experience, he leads a community built around strong fundamentals, disciplined development, and a welcoming tennis culture.
             </p>
 
             {/* Experience Checklist */}

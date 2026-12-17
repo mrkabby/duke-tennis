@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useCallback } from "react";
-import img1 from "../images/group.jpg";
 import img2 from "../images/girls.jpg";
 import img3 from "../images/cardio.jpg";
 import img4 from "../images/Kid.jpg";
@@ -25,7 +24,6 @@ import { FaSearchPlus, FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { HiX } from "react-icons/hi";
 
 const GALLERY_ITEMS = [
-  { id: 1, src: img1, title: "Elite Academy Group Drills", category: "Academy Life", desc: "Fostering camaraderie, strategic matchups, and community dynamics under Coach Duke's close guidance." },
   { id: 2, src: img2, title: "Junior Performance Camp", category: "Junior Lessons", desc: "Developing strong tennis foundations, physical literacy, and hand-eye coordination for future champions." },
   { id: 3, src: img3, title: "Aerobic Cardio Tennis", category: "Cardio Tennis", desc: "High-tempo workout combining heart-pumping physical conditioning with high-volume hitting repetitions." },
   { id: 4, src: img4, title: "Future Stars Foundation", category: "Junior Lessons", desc: "Introducing young athletes to high-performance swing paths, positive footwork habits, and court play." },

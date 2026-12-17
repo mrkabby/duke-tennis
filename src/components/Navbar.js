@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import logo from "../images/logo.png";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
-import { isFestivalActive } from "../config/eventsConfig";
 
 const NavBar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -14,13 +13,10 @@ const NavBar = () => {
   };
 
   const isActive = (path) => location.pathname === path;
-  const festivalActive = isFestivalActive();
-
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
     { name: "Services", path: "/services" },
-    ...(festivalActive ? [{ name: "Dec Festival", path: "/december-festival", highlight: true }] : []),
     { name: "Booking", path: "/booking" },
     { name: "Gallery", path: "/gallery" },
     { name: "Resources", path: "/resources" },
