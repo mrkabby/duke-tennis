@@ -18,13 +18,12 @@ const STATUS = { IDLE: "idle", LOADING: "loading", SUCCESS: "success", ERROR: "e
 const ONE_ON_ONE_PACKAGES = [
   { label: "One-on-One Walk-in (60 mins) – Ghc 500", value: "One-on-One Walk-in 60 mins (Ghc 500)" },
   { label: "One-on-One Walk-in (90 mins) – Ghc 750", value: "One-on-One Walk-in 90 mins (Ghc 750)" },
-  { label: "One-on-One Monthly (Once a week) – GHS 700", value: "One-on-One Monthly Once a week (GHS 700)" },
-  { label: "One-on-One Monthly (Twice a week) – GHS 1,200", value: "One-on-One Monthly Twice a week (GHS 1200)" },
-  { label: "One-on-One Monthly (Three times a week) – GHS 1,500", value: "One-on-One Monthly Three times a week (GHS 1500)" },
 ];
 
 const GROUP_OTHER_PACKAGES = [
-  { label: "Group Monthly Subscription – Ghc 1,500", value: "Group Monthly Subscription (Ghc 1500)" },
+  { label: "Group Monthly (Once a week) – GHS 700", value: "Group Monthly Once a week (GHS 700)" },
+  { label: "Group Monthly (Twice a week) – GHS 1,200", value: "Group Monthly Twice a week (GHS 1200)" },
+  { label: "Group Monthly (Three times a week) – GHS 1,500", value: "Group Monthly Three times a week (GHS 1500)" },
   { label: "Walk-In Group – Ghc 200/session", value: "Walk-In Group (Ghc 200)" },
   { label: "Kids Lessons – Ghc 1,000/month", value: "Kids Lessons (Ghc 1000)" },
   { label: "Racket Rental – Ghc 50/session", value: "Racket Rental (Ghc 50)" },
@@ -484,7 +483,7 @@ const BookingPage = () => {
                   This is scheduled according to the time and days that works for trainee and coach.
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-white/10">
+                <div className="grid grid-cols-1 gap-4 pt-4 border-t border-white/10">
                   {/* Walk In */}
                   <div className="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur-sm flex flex-col justify-between">
                     <div>
@@ -507,29 +506,6 @@ const BookingPage = () => {
                     </div>
                   </div>
 
-                  {/* Monthly Package Subscription */}
-                  <div className="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur-sm">
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                      <h5 className="font-heading font-extrabold text-white text-sm uppercase tracking-wider">
-                        Monthly package subscription
-                      </h5>
-                    </div>
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between items-center text-gray-300">
-                        <span>• Once a week</span>
-                        <span className="font-heading font-bold text-volt-400">GHS 700</span>
-                      </div>
-                      <div className="flex justify-between items-center text-gray-300">
-                        <span>• Twice a week</span>
-                        <span className="font-heading font-bold text-volt-400">GHS 1,200</span>
-                      </div>
-                      <div className="flex justify-between items-center text-gray-300">
-                        <span>• Three times a week</span>
-                        <span className="font-heading font-bold text-volt-400">GHS 1,500</span>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
 
@@ -541,7 +517,9 @@ const BookingPage = () => {
                   </h4>
                   <ul className="space-y-3.5 text-sm text-gray-600 font-sans">
                     {[
-                      ["Monthly Subscription", "GHC 1,500"],
+                      ["Monthly: Once a week", "GHS 700"],
+                      ["Monthly: Twice a week", "GHS 1,200"],
+                      ["Monthly: Three times a week", "GHS 1,500"],
                       ["Kids Lessons", "GHC 1,000"],
                     ].map(([label, price]) => (
                       <li key={label} className="flex justify-between">

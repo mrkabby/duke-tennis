@@ -279,10 +279,6 @@ function HomePage() {
                         <span>Walk in (60m / 90m)</span>
                         <span className="font-bold text-darkslate-900">Ghc500 / Ghc750</span>
                       </div>
-                      <div className="flex justify-between text-gray-600 pt-1 border-t border-slate-200">
-                        <span>Monthly (1x / 2x / 3x weekly)</span>
-                        <span className="font-bold text-darkslate-900">GHS 700 / 1,200 / 1,500</span>
-                      </div>
                     </div>
                   </div>
 
@@ -290,7 +286,15 @@ function HomePage() {
                     <p className="text-sm font-heading font-bold text-slate-600 uppercase tracking-wider mb-3">Group Sessions</p>
                     <div className="space-y-2">
                       <div className="flex justify-between text-sm">
-                        <span className="text-gray-600">Monthly Group Subscription</span>
+                        <span className="text-gray-600">Monthly: Once a week</span>
+                        <span className="font-bold text-darkslate-900">GHS 700</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-600">Monthly: Twice a week</span>
+                        <span className="font-bold text-darkslate-900">GHS 1,200</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-600">Monthly: Three times a week</span>
                         <span className="font-bold text-darkslate-900">GHS 1,500</span>
                       </div>
                       <div className="flex justify-between text-sm">

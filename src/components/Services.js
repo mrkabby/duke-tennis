@@ -91,17 +91,17 @@ function Services() {
             {
               title: "Private Lessons (One-on-One)",
               img: TravelPic,
-              desc: "Scheduled around your availability. Tailored private training with walk-in sessions and flexible monthly subscription options.",
-              pricing: "From GHS 500",
-              duration: "60 / 90 Mins or Monthly",
+              desc: "Choose a 60- or 90-minute private lesson scheduled around your availability.",
+              pricing: "GHS 500 / 750",
+              duration: "60 / 90 Mins",
               tag: "Best for Rapid Growth"
             },
             {
               title: "Group Lessons",
               img: AdultsPic,
               desc: "Join our dynamic, high-energy group coaching cohorts for an interactive, technical, and social tennis routine.",
-              pricing: "GHS 1,500 / Month",
-              duration: "Monthly Subscription",
+              pricing: "GHS 700–1,500 / Month",
+              duration: "1–3 times a week",
               tag: "Popular Choice"
             },
             {
@@ -332,26 +332,6 @@ function Services() {
                     </div>
                   </div>
 
-                  {/* Monthly subscription */}
-                  <div className="bg-white/5 rounded-2xl p-4 border border-white/10">
-                    <p className="text-xs font-bold text-volt-400 uppercase tracking-wider mb-2.5">
-                      Monthly package subscription
-                    </p>
-                    <div className="space-y-1.5 text-xs text-gray-300">
-                      <div className="flex justify-between">
-                        <span>• Once a week</span>
-                        <span className="font-bold text-white">GHS 700</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>• Twice a week</span>
-                        <span className="font-bold text-white">GHS 1,200</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>• Three times a week</span>
-                        <span className="font-bold text-white">GHS 1,500</span>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -364,7 +344,15 @@ function Services() {
                 </h3>
                 <div className="space-y-4 text-sm">
                   <div className="flex justify-between items-center pb-3 border-b border-slate-100">
-                    <span className="text-gray-600">Adult Group Monthly</span>
+                    <span className="text-gray-600">Monthly: Once a week</span>
+                    <span className="font-heading font-bold text-darkslate-900">GHS 700</span>
+                  </div>
+                  <div className="flex justify-between items-center pb-3 border-b border-slate-100">
+                    <span className="text-gray-600">Monthly: Twice a week</span>
+                    <span className="font-heading font-bold text-darkslate-900">GHS 1,200</span>
+                  </div>
+                  <div className="flex justify-between items-center pb-3 border-b border-slate-100">
+                    <span className="text-gray-600">Monthly: Three times a week</span>
                     <span className="font-heading font-bold text-darkslate-900">GHS 1,500</span>
                   </div>
                   <div className="flex justify-between items-center pb-3 border-b border-slate-100">
