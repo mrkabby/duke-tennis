@@ -89,7 +89,7 @@ const BookingPage = () => {
     const textLines = [
       `🎾 *New DukeTennis Booking Request*`,
       ``,
-      `Hello Coach Duke! I would like to book a tennis session with DukeTennis.`,
+      `Hello, I would like to book a tennis session with DukeTennis.`,
       ``,
       `📋 *Booking Details:*`,
       `• *Full Name:* ${formData.name.trim() || "[Not provided]"}`,
@@ -235,7 +235,7 @@ const BookingPage = () => {
                 <div className="mt-6 w-full max-w-sm">
                   <a
                     href={`https://wa.me/233558315717?text=${encodeURIComponent(
-                      `Hi Coach Duke! I just submitted a booking request via email on your website for ${
+                      `Hi! I just submitted a booking request via email on your website for ${
                         lastSubmitted?.program || "tennis lessons"
                       } (Name: ${lastSubmitted?.name || "Customer"}). Please confirm my slot!`
                     )}`}
@@ -444,7 +444,7 @@ const BookingPage = () => {
                     </button>
 
                     <p className="text-[11px] text-gray-500 text-center font-sans">
-                      Select <strong>Email</strong> to receive email confirmation, or <strong>WhatsApp</strong> to chat directly with Coach Duke.
+                      Select <strong>Email</strong> to receive email confirmation, or <strong>WhatsApp</strong> to chat with the DUKETENNIS team.
                     </p>
                   </div>
                 </form>

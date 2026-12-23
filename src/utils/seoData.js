@@ -2,15 +2,15 @@
 export const seoData = {
   home: {
     title: 'Duke Tennis - Professional Tennis Coaching in Ghana',
-    description: 'Professional tennis coaching with George Duke Nyarkoh in Ghana. Expert PTR certified coach offering private lessons, group coaching, and tennis programs across 6 regions.',
-    keywords: 'tennis coaching Ghana, tennis lessons Accra, Duke Tennis, George Duke Nyarkoh, PTR certified coach, tennis training, private tennis lessons, group tennis coaching, tennis club Ghana',
+    description: 'Join the DUKETENNIS community in Ghana for PTR certified coaching, private lessons, group training, and junior and adult tennis programs.',
+    keywords: 'tennis coaching Ghana, tennis lessons Accra, Duke Tennis, DUKETENNIS community, PTR certified coach, tennis training, private tennis lessons, group tennis coaching, tennis club Ghana',
     image: '/logo512.png',
     url: '/',
     schema: {
       "@context": "https://schema.org",
       "@type": "SportsOrganization",
       "name": "Duke Tennis",
-      "description": "Professional tennis coaching with George Duke Nyarkoh in Ghana. Expert PTR certified coach offering private lessons, group coaching, and tennis programs across 6 regions.",
+      "description": "Community tennis coaching in Ghana led by PTR certified Head Coach George Duke Nyarkoh.",
       "url": "https://duketennis.org",
       "logo": "https://duketennis.org/logo512.png",
       "founder": {
@@ -38,9 +38,9 @@ export const seoData = {
     }
   },
   about: {
-    title: 'About George Duke Nyarkoh - Professional Tennis Coach',
-    description: 'Learn about George Duke Nyarkoh, PTR certified tennis coach with over 10 years of coaching experience and 20 years of playing experience in Ghana.',
-    keywords: 'George Duke Nyarkoh, tennis coach biography, PTR certified coach, tennis coaching experience Ghana',
+    title: 'About DUKETENNIS - Our Tennis Community',
+    description: 'Learn about DUKETENNIS, its PTR certified Head Coach, and the welcoming tennis community serving juniors, adults, and families across Ghana.',
+    keywords: 'DUKETENNIS community, George Duke Nyarkoh Head Coach, PTR certified coach, tennis community Ghana',
     image: '/george.jpg',
     url: '/about',
     schema: {
